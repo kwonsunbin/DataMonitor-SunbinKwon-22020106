@@ -1,5 +1,16 @@
 plugins {
     id("java")
+    application
+}
+
+application {
+    mainClass = "org.example.Main"
+}
+
+tasks.jar {
+    manifest { attributes["Main-Class"] = "org.example.Main" }
+    from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 group = "org.example"
